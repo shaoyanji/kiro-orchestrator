@@ -1,5 +1,7 @@
 # kiro-orchestrator
 
+![banner](assets/banner.png)
+
 
 **Queue specs, dispatch to Kiro, verify the repos come out ready.**
 
