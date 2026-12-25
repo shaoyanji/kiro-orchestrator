@@ -45,9 +45,15 @@ footer { max-width:980px; margin:auto; padding:1.2rem; color:var(--dim); border-
 <h2>Lifecycle</h2>
 <pre>queue.json -> kiro_run (☳ zhen) -> kiro_result poll
   -> done: verify repo (☲ li) -> ledger
-  -> failed: ☴ xun -> retry after spec edit
+  -> failed: ☴ xun -> retried on the next run
   -> window passed: ☶ gen (refuse, exit 3)</pre>
-<p>Refuses after <code>--until 2027-01-31</code> UTC. Idempotent resume.</p>
+<p>Refuses real runs after <code>--until 2027-01-31</code> UTC (exit 3). Idempotent resume skips repos already <code>done</code> in the ledger.</p>
+<h2>Usage</h2>
+<pre>kiro-orchestrator run --queue queue.json --url https://your-gateway.example --dry-run
+kiro-orchestrator run --queue queue.json --url https://your-gateway.example --local-root ~/checkouts
+kiro-orchestrator verify --repo owner/name --local DIR
+kiro-orchestrator status --state state.jsonl
+kiro-orchestrator explain</pre>
 <h2>Bagua tags are greppable</h2>
 <pre>[bagua:li:101:5:evidenced-policy:ground]     # grounded: output, diff, sha or file:line
 [bagua:xun:011:3:typed-claim:tension]        # named blocker or conflict
